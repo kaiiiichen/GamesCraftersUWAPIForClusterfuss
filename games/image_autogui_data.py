@@ -3323,6 +3323,41 @@ def get_sokoban(variant_id):
 Add your function to the image_autogui_data_funcs dict in alphabetical order by game_id.
 """
 
+def get_onitama(variant_id):
+    square_centers = [[6 + 12 * (i % 3), 6 + 12 * (i // 3)] for i in range(12)]
+    card_centers = [[46, 8], [62, 8], [46, 24], [46, 40], [62, 40], [62, 24]]
+    
+    cards = {"h": "horse", "g": "goose", "e": "elephant", "n": "mantis", "r": "rat"}
+    card_images = {}
+    for char, card in cards.items():
+        card_images[char] = {"image": f"onitama/cards/{card}.svg", "scale": 11.5}
+        card_images[char.upper()] = {"image": f"onitama/cards/{card}-flipped.svg", "scale": 11.5}
+        
+    return {
+        "defaultTheme": "regular",
+        "themes": {
+            "regular": {
+                "space": [72, 48],
+                "centers": square_centers + card_centers,
+                "background": "onitama/3x4_board_v3.svg", 
+                "charImages": {
+                    "p": {"image": "onitama/bluepawn.svg", "scale": 10},
+                    "m": {"image": "onitama/blueking.svg", "scale": 10},
+                    "P": {"image": "onitama/redpawn.svg", "scale": 10},
+                    "M": {"image": "onitama/redking.svg", "scale": 10},
+                    "s": {"image": "onitama/selected.svg", "scale": 11.5},
+                    **card_images,
+                },
+                "arrowWidth": 1.5,
+                "selectionFrame": "s",
+                "circleButtonRadius": 2,
+                "sounds": {"x": "general/slide.mp3"},
+                "animationType": "simpleSlides", 
+            }
+        }
+    }
+
+
 image_autogui_data_funcs = {
     "0to10by1or2": get_0to10by1or2,
     "1dchess": get_1dchess,
@@ -3395,6 +3430,7 @@ image_autogui_data_funcs = {
     "nqueens": get_nqueens,
     "nutictactoe": get_nutictactoe,
     "oddoreven": get_oddoreven,
+    "onitama": get_onitama,
     "orbito" : get_orbito, 
     "othello": get_othello,
     "pancakes": get_pancakes,
