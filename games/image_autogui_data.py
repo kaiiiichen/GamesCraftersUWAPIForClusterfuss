@@ -3400,6 +3400,36 @@ def get_boop(variant_id):
     }
 
 
+def get_bug(variant_id):
+    return {
+        "defaultTheme": "default",
+        "themes": {
+            "default": {
+                "space": [868, 802],
+                "centers": [
+                    [261, 101], [434.2, 101], [607.4, 101],                           # row 1: 11 12 13
+                    [174.4, 251], [347.6, 251], [520.8, 251], [694.0, 251],           # row 2: 21 22 23 24
+                    [87.8, 401], [261.0, 401], [434.2, 401], [607.4, 401], [780.6, 401],  # row 3: 31 32 33 34 35
+                    [174.4, 551], [347.6, 551], [520.8, 551], [694.0, 551],           # row 4: 41 42 43 44
+                    [261.0, 701], [434.2, 701], [607.4, 701]                       # row 5: 51 52 53
+                ],
+            "background": "bug/board.svg",
+            "charImages": {
+                    "b": {"image": "bug/bhex.svg", "scale": 190},
+                    "r": {"image": "bug/rhex.svg", "scale": 190},
+                },
+                "circleButtonRadius": 30,
+                "entitiesOverArrows": True,
+                "sounds": {
+                    "e": "/chomp/chomp.mp3.mp3",
+                    "p": "general/place.mp3"
+                },
+                "animationType": "simpleSlides",
+            }
+        }
+    }
+
+
 image_autogui_data_funcs = {
     "0to10by1or2": get_0to10by1or2,
     "1dchess": get_1dchess,
@@ -3412,6 +3442,7 @@ image_autogui_data_funcs = {
     "baghchal": get_baghchal,
     "beeline": get_beeline,
     "boop": get_boop,
+    "bug": get_bug,
     "bishoppuzzle": get_bishoppuzzle,
     "change": get_change,
     "chess": get_chess,
