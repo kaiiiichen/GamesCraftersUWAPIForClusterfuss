@@ -3430,6 +3430,39 @@ def get_bug(variant_id):
     }
 
 
+def get_bug_classic(variant_id):
+    """Bug served by GamesmanClassic (src/mbug.c).
+
+    The Classic port's AutoGUI strings are byte-identical to the GamesmanPy
+    Bug module, which draws player 1 as 'w' and player 2 as 'b'. get_bug()
+    above has since moved to 'r'/'b' tiles, so reuse its 'r' tile for 'w'
+    and leave get_bug() itself unchanged.
+    """
+    data = get_bug(variant_id)
+    for theme in data["themes"].values():
+        images = theme["charImages"]
+        if "w" not in images and "r" in images:
+            images["w"] = dict(images["r"])
+    return data
+
+
+def get_rota(variant_id):
+    """Rota served by GamesmanClassic (src/mrota.c), drawn with the Horses art.
+
+    Rota is the same game as Horses. Its AutoGUI string lists the cells of a
+    3x3 grid (0 1 2 / 3 4 5 / 6 7 8, the circle being 0 1 2 5 8 7 6 3 and 4
+    the centre) with pieces 'X' and 'O', so map each Rota cell onto the
+    matching Horses center and piece image.
+    """
+    data = get_horses(variant_id)
+    theme = data["themes"]["regular"]
+    horses = theme["centers"]  # top, then clockwise around the ring, then centre
+    rota_to_horses = [7, 0, 1, 6, 8, 2, 5, 4, 3]
+    theme["centers"] = [horses[h] for h in rota_to_horses]
+    theme["charImages"] = {"X": theme["charImages"]["x"], "O": theme["charImages"]["o"]}
+    return data
+
+
 image_autogui_data_funcs = {
     "0to10by1or2": get_0to10by1or2,
     "1dchess": get_1dchess,
@@ -3442,7 +3475,7 @@ image_autogui_data_funcs = {
     "baghchal": get_baghchal,
     "beeline": get_beeline,
     "boop": get_boop,
-    "bug": get_bug,
+    "bug": get_bug_classic,
     "bishoppuzzle": get_bishoppuzzle,
     "change": get_change,
     "chess": get_chess,
@@ -3513,6 +3546,7 @@ image_autogui_data_funcs = {
     "quickchess": get_quickchess,
     "quickcross": get_quickcross,
     "quixo": get_quixo,
+    "rota": get_rota,
     "rubikscube": get_rubikscube,
     "rubiksmagic": get_rubiksmagic,
     "rushhour": get_rushhour,
